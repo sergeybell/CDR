@@ -4,7 +4,7 @@
 |--------|------|------|--------|--------|
 | V0 | `V0/latex/` | 19.10.2026, коммит 85f496b | главы I–VII, рисунки без префикса YVS | архив |
 | V1 | `V1/latex/`, `V1/latex-single/` | 22.10.2026, тег `v1.0` (fd44610) | главы I–VII | отправлено Н. Н. Николаеву, не меняется |
-| V2 | `V2/` | 30.11.2026 | главы I–VIII | в работе |
+| V2 | `V2/latex/`, `V2/latex-single/` | 01.12.2026, тег `v2.0` | главы I–VIII | релиз; скачивается `latex-single` |
 
 ## V0
 
@@ -32,8 +32,16 @@ pdflatex main && bibtex main && pdflatex main && pdflatex main
 
 ## V2
 
-| Раздел | Название | Файл |
-|--------|----------|------|
+Две сборки с одним и тем же текстом. В релиз `v2.0` входит `latex-single`:
+один `main.tex`, `references.bib` рядом с ним (не в `bib/`) и `img/`.
+
+| Папка | Формат | Файлы |
+|-------|--------|-------|
+| `V2/latex/` | главы в отдельных файлах | `main.tex`, `chapters/`, `bib/references.bib`, `img/` |
+| `V2/latex-single/` | все главы в одном `main.tex`, разбитом на `\section` | `main.tex`, `references.bib`, `img/`; `CDR_EDM_group.zip` — архив этих исходников без PDF |
+
+| Раздел | Название | Файл в `V2/latex/` |
+|--------|----------|--------------------|
 | I | Introduction | `chapters/01-introduction.tex` |
 | II | Quasi-frozen spin at a periodic lattice | `chapters/02-qfs.tex` |
 | III | NICA collider with bypasses | `chapters/03-nica-bypass.tex` |
@@ -45,10 +53,11 @@ pdflatex main && bibtex main && pdflatex main && pdflatex main
 
 Раздел IV воспроизводит статью S. D. Kolokolchikov, Yu. V. Senichev,
 A. E. Aksentyev, A. A. Melnikov, Nucl. Sci. Tech. 36, 210 (2025),
-doi:10.1007/s41365-025-01791-4. Раздел VIII воспроизводит статью
+doi:10.1007/s41365-025-01791-4; в аннотации раздела стоит
+`\cite{Kolokolchikov:2025_nst_dual}`. Раздел VIII воспроизводит статью
 А. Е. Аксентьева (PEPAN Letters, в печати); исходники — в `authors/АЕАксентьев/`.
 
-Сборка V2 из каталога `V2/`:
+Сборка V2 из `V2/latex/` или `V2/latex-single/`:
 
 ```bash
 xelatex main && bibtex main && xelatex main && xelatex main

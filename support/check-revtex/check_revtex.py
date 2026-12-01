@@ -29,8 +29,8 @@ these guides and are not reported as errors.
 
 Usage:
   python support/check-revtex/check_revtex.py
-  python support/check-revtex/check_revtex.py --latex versions/V2
-  python support/check-revtex/check_revtex.py --latex versions/V2 --aps
+  python support/check-revtex/check_revtex.py --latex versions/V2/latex
+  python support/check-revtex/check_revtex.py --latex versions/V2/latex --aps
 """
 
 from __future__ import annotations
@@ -44,7 +44,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-DEFAULT_LATEX = ROOT / "versions" / "V2"
+DEFAULT_LATEX = ROOT / "versions" / "V2" / "latex"
 
 MAX_LOCATIONS = 8
 
@@ -623,7 +623,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--latex", type=Path, default=DEFAULT_LATEX,
-                        help="LaTeX root containing main.tex (default: versions/V2)")
+                        help="LaTeX root containing main.tex (default: versions/V2/latex)")
     parser.add_argument("--aps", action="store_true",
                         help="treat APS Author Guide 'must / not allowed' markup rules as errors "
                              "(submission to an APS journal)")

@@ -11,9 +11,9 @@
 | SUM | REVTeX 4.2 Command and Options Summary (`summary4-2.pdf`) |
 
 ```bash
-python support/check-revtex/check_revtex.py                       # versions/V2
-python support/check-revtex/check_revtex.py --latex versions/V2
-python support/check-revtex/check_revtex.py --latex versions/V2 --aps
+python support/check-revtex/check_revtex.py                       # versions/V2/latex
+python support/check-revtex/check_revtex.py --latex versions/V2/latex
+python support/check-revtex/check_revtex.py --latex versions/V2/latex --aps
 python support/check-revtex/test_check_revtex.py                  # тесты правил
 ```
 
