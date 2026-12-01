@@ -12,7 +12,7 @@ It also reports image files under ``img/`` that are never included, and
 
 Usage:
   python support/check-figures/check_figures.py
-  python support/check-figures/check_figures.py --latex latex
+  python support/check-figures/check_figures.py --latex versions/V2
 """
 
 from __future__ import annotations
@@ -25,7 +25,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-DEFAULT_LATEX = ROOT / "latex"
+DEFAULT_LATEX = ROOT / "versions" / "V2"
 
 COMMENT_RE = re.compile(r"(?<!\\)%.*$", re.M)
 GRAPHICSPATH_RE = re.compile(r"\\graphicspath\s*\{((?:\{[^}]*\})+)\}")
@@ -247,7 +247,7 @@ def main(argv: list[str] | None = None) -> int:
         "--latex",
         type=Path,
         default=DEFAULT_LATEX,
-        help="LaTeX root containing main.tex (default: latex)",
+        help="LaTeX root containing main.tex (default: versions/V2)",
     )
     args = parser.parse_args(argv)
     latex_dir = args.latex if args.latex.is_absolute() else ROOT / args.latex

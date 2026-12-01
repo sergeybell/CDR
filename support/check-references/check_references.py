@@ -26,7 +26,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-DEFAULT_LATEX = ROOT / "latex"
+DEFAULT_LATEX = ROOT / "versions" / "V2"
 
 REVTEX_TYPES = {
     "article", "book", "booklet", "conference", "inbook", "incollection",
@@ -356,7 +356,7 @@ def main():
         "--latex",
         type=Path,
         default=DEFAULT_LATEX,
-        help="корень LaTeX-сборки (по умолчанию latex/)",
+        help="корень LaTeX-сборки (по умолчанию versions/V2/)",
     )
     args = parser.parse_args()
 

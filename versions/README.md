@@ -1,16 +1,54 @@
 # Версии CDR
 
-| Версия | Где лежит | Состав |
-|--------|-----------|--------|
-| V1 | `latex/`, `latex-single/` (тег `v1.0`, коммит fd44610, 23.10.2026) | главы I–VII; эта версия не меняется |
-| V2 | `versions/V2/` | главы V1 без изменений и глава VIII «Dual-purpose structure for heavy ions and light particles» |
+| Версия | Путь | Дата | Состав | Статус |
+|--------|------|------|--------|--------|
+| V0 | `V0/latex/` | 19.10.2026, коммит 85f496b | главы I–VII, рисунки без префикса YVS | архив |
+| V1 | `V1/latex/`, `V1/latex-single/` | 22.10.2026, тег `v1.0` (fd44610) | главы I–VII | отправлено Н. Н. Николаеву, не меняется |
+| V2 | `V2/` | 30.11.2026 | главы I–VIII | в работе |
 
-Глава VIII воспроизводит на английском статью S. D. Kolokolchikov, Yu. V. Senichev,
-A. E. Aksentyev, A. A. Melnikov, Features of dual-purpose structure for heavy ion and
-light particles, Nucl. Sci. Tech. 36, 210 (2025), doi:10.1007/s41365-025-01791-4,
-по опубликованной версии журнала.
+## V0
 
-Сборка V2 из каталога `versions/V2/`:
+Черновик от 19.10.2026: исходники `latex/` коммита 85f496b без изменений,
+`V0/latex/main.pdf` — сборка того же коммита.
+
+## V1
+
+Содержимое `V1/latex/` и `V1/latex-single/` совпадает с каталогами `latex/` и
+`latex-single/` тега `v1.0`; добавлены только отправленные архивы и PDF.
+
+| Папка | Формат | Отправлено Н. Н. Николаеву | Файлы |
+|-------|--------|----------------------------|-------|
+| `V1/latex/` | главы в отдельных файлах | 22.10.2026, 18:07 МСК | `CDR_EDM_group.zip` — архив исходников из письма; `CDR_EDM_group.pdf` — PDF из того же письма (сборка коммита 9509b10); `main.pdf` — сборка тега `v1.0` |
+| `V1/latex-single/` | все главы в одном `main.tex` | 22.10.2026, 19:20 МСК | `CDR_EDM_group.zip` — архив из письма; `main.pdf` — сборка |
+
+В первом архиве рисунки `YVSMatrix_f1`–`f5` имеют расширение `.PNG`; в теге
+`v1.0` они переименованы в `.png`, содержимое файлов совпадает.
+
+Сборка V1 из `V1/latex/` или `V1/latex-single/`:
+
+```bash
+pdflatex main && bibtex main && pdflatex main && pdflatex main
+```
+
+## V2
+
+| Раздел | Название | Файл |
+|--------|----------|------|
+| I | Introduction | `chapters/01-introduction.tex` |
+| II | Quasi-frozen spin at a periodic lattice | `chapters/02-qfs.tex` |
+| III | NICA collider with bypasses | `chapters/03-nica-bypass.tex` |
+| IV | Features of dual-purpose structure for heavy ion and light particles | `chapters/04-dual-structure.tex` |
+| V | Modernized Nuclotron | `chapters/05-nuclotron.tex` |
+| VI | Specialized frozen spin rings at JINR | `chapters/06-specialized-ring.tex` |
+| VII | Matrix description of spin dynamics for EDM rings | `chapters/07-spinor.tex` |
+| VIII | The evaluation of a minimal oscillating EDM detectable in a storage ring | `chapters/08-axion.tex` |
+
+Раздел IV воспроизводит статью S. D. Kolokolchikov, Yu. V. Senichev,
+A. E. Aksentyev, A. A. Melnikov, Nucl. Sci. Tech. 36, 210 (2025),
+doi:10.1007/s41365-025-01791-4. Раздел VIII воспроизводит статью
+А. Е. Аксентьева (PEPAN Letters, в печати); исходники — в `authors/АЕАксентьев/`.
+
+Сборка V2 из каталога `V2/`:
 
 ```bash
 xelatex main && bibtex main && xelatex main && xelatex main
