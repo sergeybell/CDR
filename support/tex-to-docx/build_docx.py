@@ -17,11 +17,11 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-LATEX = ROOT / "latex"
+LATEX = ROOT / "versions" / "V2"
 IMG = LATEX / "img"
 BIB = LATEX / "bib" / "references.bib"
 CSL = HERE / "american-physics-society.csl"
-DEFAULT_OUT = ROOT / "authors" / "ЮВСеничев" / "CDR_contribution_3.docx"
+DEFAULT_OUT = ROOT / "versions" / "V2" / "CDR_V2.docx"
 
 SUPERSCRIPT = str.maketrans("-0123456789", "⁻⁰¹²³⁴⁵⁶⁷⁸⁹")
 

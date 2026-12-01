@@ -22,7 +22,7 @@ REVTeX 4.2 Author's Guide (CTAN / journals.aps.org/revtex):
 
 Usage:
   python support/check-revtex/check_revtex.py
-  python support/check-revtex/check_revtex.py --latex latex
+  python support/check-revtex/check_revtex.py --latex versions/V2
 """
 
 from __future__ import annotations
@@ -35,7 +35,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-DEFAULT_LATEX = ROOT / "latex"
+DEFAULT_LATEX = ROOT / "versions" / "V2"
 
 COMMENT_RE = re.compile(r"(?<!\\)%.*$", re.M)
 INPUT_RE = re.compile(r"\\(?:input|include)\{([^}]+)\}")
@@ -265,7 +265,7 @@ def main(argv: list[str] | None = None) -> int:
         "--latex",
         type=Path,
         default=DEFAULT_LATEX,
-        help="LaTeX root containing main.tex (default: latex)",
+        help="LaTeX root containing main.tex (default: versions/V2)",
     )
     args = parser.parse_args(argv)
     latex_dir = args.latex if args.latex.is_absolute() else ROOT / args.latex
