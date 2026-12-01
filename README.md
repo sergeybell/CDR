@@ -25,20 +25,20 @@ CDR/
 |--------|------|------|--------|-----|
 | V0 | `versions/V0/latex/` | 19.10.2026 | архив | `versions/V0/latex/main.pdf` |
 | V1 | `versions/V1/latex/`, `versions/V1/latex-single/` | 22.10.2026, тег `v1.0` | отправлено Н. Н. Николаеву, не меняется | `versions/V1/latex/main.pdf` |
-| V2 | `versions/V2/` | 30.11.2026 | в работе | собирается локально |
+| V2 | `versions/V2/latex/`, `versions/V2/latex-single/` | 01.12.2026, тег `v2.0` | релиз; скачивается `latex-single` | `versions/V2/latex-single/main.pdf` |
 
 Каждая версия собирается из своего каталога: `main.tex`, `chapters/`, `img/`,
-`bib/references.bib` (в `V1/latex-single/` — один `main.tex` и `references.bib`).
+`bib/references.bib` (в `latex-single/` — один `main.tex` и `references.bib` рядом с ним).
 Состав глав и команды сборки — в [`versions/README.md`](versions/README.md).
 
 ### `authors/`
 Исходники от авторов (Word, PDF, черновики рисунков). Каждая папка — материалы
 одного человека; их не правят «на месте», а переносят в текущую версию
-(`versions/V2/`). Рисунки при переносе получают префикс `YVS`.
+(`versions/V2/latex/`). Рисунки при переносе получают префикс `YVS`.
 
 ### `support/` — вспомогательные скрипты
 
-По умолчанию скрипты работают с `versions/V2/`; другой каталог задаётся
+По умолчанию скрипты работают с `versions/V2/latex/`; другой каталог задаётся
 ключом `--latex`.
 
 | Скрипт | Зачем |

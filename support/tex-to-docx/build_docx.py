@@ -17,7 +17,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-LATEX = ROOT / "versions" / "V2"
+LATEX = ROOT / "versions" / "V2" / "latex"
 IMG = LATEX / "img"
 BIB = LATEX / "bib" / "references.bib"
 CSL = HERE / "american-physics-society.csl"
